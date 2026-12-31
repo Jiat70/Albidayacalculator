@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efeae1;
+  --bg-hover: #e9e2d5;
+  --border-hairline: #dfd8ca;
+  --border-strong: #c8beaa;
+  --text-primary: #171a21;
+  --text-secondary: #4e5463;
+  --text-muted: #6c7382;
+  --accent: #9a6510;
+  --accent-hover: #7f520a;
+  --accent-soft: rgba(154, 101, 16, 0.1);
+  --accent-text: #7f520a;
+
+  --el-fire: #c53030;
+  --el-fire-soft: rgba(197, 48, 48, 0.08);
+  --el-earth: #976a0b;
+  --el-earth-soft: rgba(151, 106, 11, 0.1);
+  --el-air: #0369a1;
+  --el-air-soft: rgba(3, 105, 161, 0.08);
+  --el-water: #047857;
+  --el-water-soft: rgba(4, 120, 87, 0.08);
+  --el-mark: #6d28d9;
+}
+
+.dark {
+  --bg-canvas: #0c111d;
+  --bg-surface: #131a29;
+  --bg-subtle: #0e1421;
+  --bg-hover: #1b2436;
+  --border-hairline: #232e42;
+  --border-strong: #35445f;
+  --text-primary: #f2eee6;
+  --text-secondary: #b9c1cf;
+  --text-muted: #8b95a8;
+  --accent: #e0a332;
+  --accent-hover: #edb54d;
+  --accent-soft: rgba(224, 163, 50, 0.12);
+  --accent-text: #f0bc58;
+
+  --el-fire: #f87171;
+  --el-fire-soft: rgba(248, 113, 113, 0.11);
+  --el-earth: #facc15;
+  --el-earth-soft: rgba(250, 204, 21, 0.1);
+  --el-air: #38bdf8;
+  --el-air-soft: rgba(56, 189, 248, 0.1);
+  --el-water: #34d399;
+  --el-water-soft: rgba(52, 211, 153, 0.1);
+  --el-mark: #c4b5fd;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  h1, h2, .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-arabic {
+    font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-weight: 500;
+    line-height: 2;
+    letter-spacing: 0 !important;
+    word-spacing: 0.08em;
+    font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark .font-arabic {
+    color: #faf7f0;
+  }
+
+  .dark body {
+    letter-spacing: 0.006em;
+  }
+}
+
+/* Explicit Mobile View preview framing */
+.view-shell-mobile {
+  max-width: 430px;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100vh;
+  border-left: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 16px 40px -20px rgba(0, 0, 0, 0.45);
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbars for wide data tables */
+.table-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+/* Print Styles */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .print-only .font-arabic,
+  .print-only [lang="ar"] {
+    font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif !important;
+    direction: rtl;
+    unicode-bidi: isolate;
+    letter-spacing: 0 !important;
+    word-spacing: 0.08em;
+    font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+    text-rendering: optimizeLegibility;
+    color: #000000 !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .print-lang-ar {
+    font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+
+  .print-lang-ar .print-table {
+    font-size: 10.5pt;
+  }
+
+  .print-lang-ar .print-table th {
+    font-size: 10pt;
+    line-height: 1.8;
+    font-weight: 700;
+  }
+
+  .print-arabic-cell {
+    line-height: 2.15 !important;
+    font-weight: 600 !important;
+  }
+
+  .print-arabic-num {
+    font-size: 12pt !important;
+    font-weight: 600 !important;
+    line-height: 1.75 !important;
+  }
+
+  .print-section {
+    border: 1.2px solid #444444;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 2px;
+    break-inside: avoid;
+    background: #ffffff !important;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 9pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #555555;
+    padding: 6px 7px;
+    text-align: center;
+    vertical-align: middle;
+    color: #000000 !important;
+  }
+
+  .print-table th {
+    background: #eaeaea !important;
+    color: #000000 !important;
+    font-weight: 700;
+  }
+
+  .print-wafq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Al-Bidayah wan-Nihayah Calculator",
+  "description": "28-Letter Abjad and Al-Tukhi 64-Row Calculator with Harakat & Tanwin, 4 Elements, Istintaq, astronomical correspondences, and 3x3 / 4x4 Awfaq magic squares.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
